@@ -1,188 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FF Sensi Finder</title>
+<title>FF PRO SENSI PANEL 2026</title>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial; }
-  body { background: linear-gradient(135deg, #000, #1a1a2e); min-height: 100vh; padding: 15px; color: #fff; }
-.container { max-width: 500px; margin: 0 auto; }
-.header { background: linear-gradient(90deg, #ff6b35, #f7931e); padding: 18px; border-radius: 15px; text-align: center; color: #000; font-weight: 900; font-size: 22px; margin-bottom: 15px; }
-.box { background: #16213e; border-radius: 15px; padding: 25px; margin-bottom: 15px; border: 2px solid #0f3460; }
-  h3 { color: #ff6b35; margin-bottom: 15px; font-size: 20px; text-align: center; }
-  label { display: block; color: #0ff; margin: 15px 0 8px 0; font-size: 16px; }
-  select { width: 100%; padding: 14px; border: 2px solid #0f3460; border-radius: 10px; background: #0f172a; color: #fff; font-size: 18px; text-align: center; }
-.btn { width: 100%; padding: 16px; margin: 20px 0 0 0; border: none; border-radius: 10px; font-weight: 900; font-size: 18px; cursor: pointer; }
-.btn-next { background: linear-gradient(90deg, #ff6b35, #f7931e); color: #000; }
-.btn-back { background: #334155; color: #fff; margin-top: 10px; }
-.sensi-top { background: #7f1d1d; border: 2px solid #dc2626; padding: 15px; border-radius: 10px; text-align: center; margin: 15px 0; }
-.sensi-top-title { font-size: 14px; color: #fca5a5; }
-.sensi-top-value { font-size: 32px; font-weight: 900; color: #ff6b35; margin: 5px 0; }
-.sensi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-.sensi-item { background: #0f172a; border: 2px solid #0f3460; border-radius: 10px; padding: 15px; text-align: center; }
-.sensi-label { color: #94a3b8; font-size: 13px; margin-bottom: 8px; }
-.sensi-value { color: #ff6b35; font-size: 28px; font-weight: 900; }
-.tip { background: #065f46; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; font-size: 14px; margin: 15px 0; }
-  #page1, #page2 { display: none; }
-  #page1.active, #page2.active { display: block; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    font-family: 'Impact', Arial Black;
+    color: white;
+    overflow-x: hidden;
+  }
+ .bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #ff0000 0%, #000 70%);
+    animation: pulse 3s infinite;
+    z-index: -1;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.8; } 50% { opacity: 1; }
+  }
+ .header {
+    background: linear-gradient(90deg, #ff0000, #8b0000, #ff0000);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid #ffff00;
+    box-shadow: 0 5px 20px #ff0000;
+  }
+ .header h1 {
+    font-size: 28px;
+    color: #ffff00;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+    animation: glow 1.5s infinite;
+  }
+  @keyframes glow {
+    0%,100% { text-shadow: 0 0 10px #ff0000; }
+    50% { text-shadow: 0 0 20px #ffff00, 0 0 30px #ff0000; }
+  }
+ .container {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 15px;
+  }
+ .ad-box {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    background: rgba(255,0,0,0.2);
+    padding: 8px;
+    border-radius: 10px;
+    border: 2px solid #ff0000;
+  }
+ .card {
+    background: linear-gradient(145deg, #1a0000, #330000);
+    border: 3px solid #ff0000;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 0 15px #ff0000;
+  }
+ .card h2 {
+    color: #ffff00;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 2px solid #ff0000;
+    background: #000;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  input:focus, select:focus {
+    border-color: #ffff00;
+    box-shadow: 0 0 10px #ffff00;
+    outline: none;
+  }
+ .btn {
+    width: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff3300);
+    color: #fff;
+    border: none;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    border: 2px solid #ffff00;
+    box-shadow: 0 0 15px #ff0000;
+    transition: 0.2s;
+  }
+ .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ffff00;
+  }
+ .sensi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+ .sensi-item {
+    background: #000;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #ff0000;
+    text-align: center;
+  }
+ .sensi-label { color: #ffff00; font-size: 14px; }
+ .sensi-num { color: #00ff00; font-size: 24px; font-weight: bold; }
+ .hidden { display: none; }
+ .badge {
+    background: #ff0000;
+    color: #ffff00;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: inline-block;
+    margin: 5px;
+  }
 </style>
 </head>
 <body>
+<div class="bg"></div>
+
+<div class="header">
+  <h1>FF PRO SENSI PANEL</h1>
+  <div class="badge">2026 EDITION</div>
+  <div class="badge">NO BAN</div>
+</div>
 
 <div class="container">
-<div class="header">🎯 FF SENSI FINDER</div>
 
-<!-- AD CODE YAHAN -->
-<div style="text-align:center; margin: 15px 0;">
-  <!-- Google AdSense Code Paste Karo -->
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-       data-ad-slot="YYYYYYYYYY"
-       data-ad-format="auto"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
-<div class="box">
-      <h3>Select Your Device & Fingers</h3>
-
-      <label>1. Select Device Type</label>
-      <select id="device">
-        <option value="low">Low End - 2GB/3GB RAM</option>
-        <option value="mid" selected>Mid Range - 4GB/6GB RAM</option>
-        <option value="high">High End - 8GB+ RAM</option>
-        <option value="iphone">iPhone/iPad</option>
-      </select>
-
-      <label>2. How Many Fingers Do You Use?</label>
-      <select id="fingers">
-        <option value="2">2 Finger</option>
-        <option value="3">3 Finger</option>
-        <option value="4" selected>4 Finger Claw</option>
-        <option value="5">5 Finger / 6 Finger</option>
-      </select>
-
-      <button class="btn btn-next" onclick="showSensi()">SHOW SENSITIVITY ➜</button>
-    </div>
+  <!-- ADSTERRA AD #1 TOP -->
+  <div class="ad-box">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '0c9b1bf8eb501b7a9bb2597b6c4e2856',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="https://www.highperformanceformat.com/0c9b1bf8eb501b7a9bb2597b6c4e2856/invoke.js"></script>
   </div>
 
-  <!-- PAGE 2: Sensitivity Result -->
-  <div id="page2">
-    <div class="box">
-      <h3>Your Best Sensitivity</h3>
+  <!-- PAGE 1 -->
+  <div class="card" id="page1">
+    <h2>🎯 DEVICE SCAN</h2>
+    <input type="text" id="deviceName" placeholder="📱 Device Model: Samsung A15">
+    <select id="ram">
+      <option value="">⚡ RAM Select Karo</option>
+      <option value="2">2GB - Low Device</option>
+      <option value="3">3GB - Low Device</option>
+      <option value="4">4GB - Mid Device</option>
+      <option value="6">6GB - Mid Device</option>
+      <option value="8">8GB+ - Pro Device</option>
+    </select>
+    <select id="fingers">
+      <option value="">👆 Playing Style</option>
+      <option value="2">2 Finger Thumb</option>
+      <option value="3">3 Finger</option>
+      <option value="4">4 Finger Claw</option>
+      <option value="5">5 Finger Pro Claw</option>
+    </select>
+    <button class="btn" onclick="generateSensi()">🚀 GENERATE PRO SENSI</button>
+  </div>
 
-      <!-- DPI Written Above -->
-      <div class="sensi-top">
-        <div class="sensi-top-title">Recommended DPI</div>
-        <div class="sensi-top-value" id="dpiTop">480</div>
-        <div style="font-size:12px;color:#fca5a5;">Phone Settings > Display > DPI</div>
-      </div>
+  <!-- PAGE 2 -->
+  <div class="card hidden" id="page2">
+    <h2>✅ YOUR PRO SENSI</h2>
+    <p style="text-align:center; color:#ccc; margin-bottom:15px;" id="deviceInfo"></p>
 
-      <!-- Full Set Below -->
-      <div style="text-align:center;color:#0ff;margin:20px 0 10px 0;font-size:16px;font-weight:700;">
-        Complete Sensitivity Set:
-      </div>
+    <div class="sensi-grid" id="sensiGrid"></div>
 
-      <div class="sensi-grid">
-        <div class="sensi-item">
-          <div class="sensi-label">General</div>
-          <div class="sensi-value" id="general">180</div>
-        </div>
-        <div class="sensi-item">
-          <div class="sensi-label">Red Dot</div>
-          <div class="sensi-value" id="reddot">175</div>
-        </div>
-        <div class="sensi-item">
-          <div class="sensi-label">2X Scope</div>
-          <div class="sensi-value" id="scope2x">165</div>
-        </div>
-        <div class="sensi-item">
-          <div class="sensi-label">4X Scope</div>
-          <div class="sensi-value" id="scope4x">160</div>
-        </div>
-        <div class="sensi-item">
-          <div class="sensi-label">Sniper Scope</div>
-          <div class="sensi-value" id="sniper">50</div>
-        </div>
-        <div class="sensi-item">
-          <div class="sensi-label">Free Look</div>
-          <div class="sensi-value" id="freelook">170</div>
-        </div>
-      </div>
+    <button class="btn" onclick="copyAll()">📋 COPY ALL SETTINGS</button>
+    <button class="btn" style="background:linear-gradient(90deg,#8b0000,#000);" onclick="backPage()">⬅️ BACK</button>
+  </div>
 
-  <div class="tip" id="tipBox">
-  <b>💡 Tip:</b> Practice 10 min in training ground
-</div>
+  <!-- ADSTERRA AD #2 MIDDLE -->
+  <div class="ad-box">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '0c9b1bf8eb501b7a9bb2597b6c4e2856',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="https://www.highperformanceformat.com/0c9b1bf8eb501b7a9bb2597b6c4e2856/invoke.js"></script>
+  </div>
 
-<!-- AD YAHAN DAALO -->
-<div style="text-align:center; margin-top:20px;">
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-       data-ad-slot="YYYYYYYYYY"
-       data-ad-format="rectangle"></ins>
-  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-</div>
-
-<button class="btn btn-back" onclick="goBack()">⬅ GO BACK</button>
-    </div>
+  <!-- ADSTERRA AD #3 BOTTOM -->
+  <div class="ad-box">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '0c9b1bf8eb501b7a9bb2597b6c4e2856',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="https://www.highperformanceformat.com/0c9b1bf8eb501b7a9bb2597b6c4e2856/invoke.js"></script>
   </div>
 
 </div>
 
 <script>
-  const sensiData = {
-    low: {
-      2: { general: 190, reddot: 185, scope2x: 175, scope4x: 170, sniper: 60, freelook: 180, dpi: 410, tip: "2 Finger: Keep General high, turn on gyro if available" },
-      3: { general: 188, reddot: 183, scope2x: 173, scope4x: 168, sniper: 58, freelook: 178, dpi: 410, tip: "3 Finger: Keep scope sensitivity balanced" },
-      4: { general: 185, reddot: 180, scope2x: 170, scope4x: 165, sniper: 55, freelook: 175, dpi: 410, tip: "4 Finger: Best for headshots! Keep sniper low" },
-      5: { general: 182, reddot: 177, scope2x: 167, scope4x: 162, sniper: 52, freelook: 172, dpi: 410, tip: "5 Finger: Pro setup! Practice each scope separately" }
-    },
-    mid: {
-      2: { general: 180, reddot: 175, scope2x: 165, scope4x: 160, sniper: 50, freelook: 170, dpi: 480, tip: "2 Finger: Keep General slightly higher" },
-      3: { general: 178, reddot: 173, scope2x: 163, scope4x: 158, sniper: 48, freelook: 168, dpi: 480, tip: "3 Finger: Practice jump + shoot combo" },
-      4: { general: 175, reddot: 170, scope2x: 160, scope4x: 155, sniper: 45, freelook: 165, dpi: 480, tip: "4 Finger Claw: Best for headshots!" },
-      5: { general: 172, reddot: 167, scope2x: 157, scope4x: 152, sniper: 42, freelook: 162, dpi: 480, tip: "5 Finger: You'll get fastest movement" }
-    },
-    high: {
-      2: { general: 165, reddot: 160, scope2x: 150, scope4x: 145, sniper: 40, freelook: 155, dpi: 540, tip: "2 Finger: Super smooth gameplay" },
-      3: { general: 163, reddot: 158, scope2x: 148, scope4x: 143, sniper: 38, freelook: 153, dpi: 540, tip: "3 Finger: Scope control will be easier" },
-      4: { general: 160, reddot: 155, scope2x: 145, scope4x: 140, sniper: 35, freelook: 150, dpi: 540, tip: "4 Finger: Pro level sensitivity" },
-      5: { general: 158, reddot: 153, scope2x: 143, scope4x: 138, sniper: 33, freelook: 148, dpi: 540, tip: "5 Finger: God level control!" }
-    },
-    iphone: {
-      2: { general: 150, reddot: 145, scope2x: 135, scope4x: 130, sniper: 30, freelook: 140, dpi: 320, tip: "iPhone: Touch response is best" },
-      3: { general: 148, reddot: 143, scope2x: 133, scope4x: 128, sniper: 28, freelook: 138, dpi: 320, tip: "3 Finger: OP on iPhone" },
-      4: { general: 145, reddot: 140, scope2x: 130, scope4x: 125, sniper: 25, freelook: 135, dpi: 320, tip: "4 Finger: iPhone + Claw = Headshot machine" },
-      5: { general: 143, reddot: 138, scope2x: 128, scope4x: 123, sniper: 23, freelook: 133, dpi: 320, tip: "5 Finger: Playing on iPad? Perfect!" }
-    }
-  };
+let finalSensi = "";
 
-  function showSensi() {
-    const device = document.getElementById('device').value;
-    const fingers = document.getElementById('fingers').value;
-    const sensi = sensiData[device][fingers];
+const sensiDB = {
+  low: {"General":198,"Red Dot":192,"2x Scope":78,"4x Scope":72,"Sniper":50,"Camera":88},
+  mid: {"General":167,"Red Dot":95,"2x Scope":88,"4x Scope":85,"Sniper":65,"Camera":100},
+  high:{"General":140,"Red Dot":100,"2x Scope":92,"4x Scope":88,"Sniper":70,"Camera":100},
+  claw:{"General":98,"Red Dot":100,"2x Scope":94,"4x Scope":90,"Sniper":68,"Camera":100}
+};
 
-    document.getElementById('dpiTop').innerText = sensi.dpi;
-    document.getElementById('general').innerText = sensi.general;
-    document.getElementById('reddot').innerText = sensi.reddot;
-    document.getElementById('scope2x').innerText = sensi.scope2x;
-    document.getElementById('scope4x').innerText = sensi.scope4x;
-    document.getElementById('sniper').innerText = sensi.sniper;
-    document.getElementById('freelook').innerText = sensi.freelook;
-    document.getElementById('tipBox').innerHTML = '<b>💡 Tip:</b> ' + sensi.tip;
+function generateSensi() {
+  let d = document.getElementById('deviceName').value;
+  let r = document.getElementById('ram').value;
+  let f = document.getElementById('fingers').value;
+  if(!d ||!r ||!f){ alert('Sab info bharo bhai!'); return; }
 
-    document.getElementById('page1').classList.remove('active');
-    document.getElementById('page2').classList.add('active');
-    window.scrollTo(0, 0);
+  let type = "mid";
+  if(r <= 3) type = "low";
+  if(r >= 8) type = "high";
+  if(f >= 4) type = "claw";
+
+  let s = sensiDB[type];
+  document.getElementById('page1').classList.add('hidden');
+  document.getElementById('page2').classList.remove('hidden');
+  document.getElementById('deviceInfo').innerText = `${d} | ${r}GB RAM | ${f} Finger`;
+
+  let grid = "";
+  for(let k in s){
+    grid += `<div class="sensi-item">
+      <div class="sensi-label">${k}</div>
+      <div class="sensi-num">${s[k]}</div>
+    </div>`;
   }
+  document.getElementById('sensiGrid').innerHTML = grid;
+  finalSensi = `${d}\n${r}GB | ${f}Finger\n` + Object.entries(s).map(([k,v])=>`${k}: ${v}`).join('\n');
+}
 
-  function goBack() {
-    document.getElementById('page2').classList.remove('active');
-    document.getElementById('page1').classList.add('active');
-    window.scrollTo(0, 0);
-  }
+function copyAll(){
+  navigator.clipboard.writeText(finalSensi);
+  alert('✅ Pro Settings Copy Ho Gayi!');
+}
+function backPage(){
+  document.getElementById('page2').classList.add('hidden');
+  document.getElementById('page1').classList.remove('hidden');
+}
 </script>
 </body>
 </html>
